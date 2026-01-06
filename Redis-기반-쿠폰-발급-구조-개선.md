@@ -46,7 +46,7 @@ public void issueCoupon(IssueCouponRequest issueCouponRequest) {
 |구분|개선 전|개선 후|
 |------|---|---|
 |중복/재고 검증|DB 비관락, 유니크 제약 조건|Redis Lua 원자 연산|
-|트랜잭션 범위|검증 + 저장|저장만|
+|트랜잭션 범위|검증 + 저장|저장|
 |응답 시점|트랜잭션 종료 후|검증 직후|
 |동시성 제어|DB 비관락|Redis 단일 연산|
 
@@ -54,7 +54,7 @@ public void issueCoupon(IssueCouponRequest issueCouponRequest) {
 ### 테스트 환경
 - server: 4vCPU / 8GB RAM
 - Test Tool: grafana k6
-- VUSER: 5,000
+- VUSER: 2,000
 - Duration: 3 minutes
 - Test type: Spike test
 - Monitoring: Grafana (k6, mysql, spring metrics)
@@ -65,7 +65,7 @@ public void issueCoupon(IssueCouponRequest issueCouponRequest) {
 - tomcat threads
   - min-spare: 60
   - max: 100
-> 이전 테스트 환경과 동일하나, 동시 사용자 수를 1,000 -> 5,000으로 늘렸습니다.
+> 이전 테스트 환경과 동일하나, 동시 사용자 수를 1,000 -> 2,000으로 늘렸습니다.
 
 # 부하테스트 결과
 ## k6 지표
@@ -105,7 +105,7 @@ public void issueCoupon(IssueCouponRequest issueCouponRequest) {
 # 지표 비교 요약
 |항목|비관락 구조|락 개선|Redis 도입|
 |------|---|---|---|
-|VUser|1,000|1,000|5,000|
+|VUser|1,000|1,000|2,000|
 |평균 응답 시간|2.02s|0.78s|0.049s|
 |최대 응답 시간|4.69s|2.41s|0.053s|
 |Row Lock|48.7%|39.4%|0%| 
