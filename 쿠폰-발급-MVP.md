@@ -70,4 +70,6 @@ public IssueCouponResponse issueCoupon(IssueCouponRequest issueCouponRequest) {
 - 모든 검증과 상태 변경은 하나의 원자적 작업으로 처리
 
 # 다음
-- 부하테스트를 통해 모니터링 지표를 수집하고, 이를 기반으로 문제되는 부분들을 점진적으로 개선할 예정입니다.
+- 부하테스트를 통해 모니터링 지표를 수집하고, 이를 기반으로 문제되는 부분들을 점진적으로 개선할 예정입니다.  
+  
+[부하테스트 및 병목 개선](https://github.com/jeondoh/massive-coupon/wiki/%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EB%B3%91%EB%AA%A9-%EA%B0%9C%EC%84%A0)
